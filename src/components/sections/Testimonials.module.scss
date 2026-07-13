@@ -1,0 +1,32 @@
+.wrap { background: var(--color-bg-alt); }
+.swiper { padding-bottom: 40px !important; }
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  height: 100%;
+  display: flex; flex-direction: column;
+  gap: 20px;
+  box-shadow: var(--shadow-sm);
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text);
+    flex-grow: 1;
+  }
+  footer {
+    display: flex; flex-direction: column; gap: 2px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+
+    strong { font-size: 14.5px; font-weight: 600; color: var(--color-text); }
+    span { font-size: 13px; color: var(--color-text-muted); }
+  }
+}
+.mark { color: var(--color-primary); opacity: 0.4; }
+
+// Override swiper pagination bullets
+:global(.swiper-pagination-bullet-active) { background: var(--color-primary) !important; }

@@ -1,0 +1,69 @@
+@use '@/styles/tokens' as *;
+
+.wrap {
+  padding: 48px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
+  overflow: hidden;
+  position: relative;
+}
+
+.label {
+  text-align: center;
+  font-size: 11.5px; font-weight: 750;
+  color: var(--color-text-subtle);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.tickerContainer {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  
+  /* Mask fading edges */
+  &::before, &::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2;
+    pointer-events: none;
+  }
+  
+  &::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--color-bg-alt) 0%, transparent 100%);
+  }
+  
+  &::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--color-bg-alt) 0%, transparent 100%);
+  }
+}
+
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  gap: 80px;
+  animation: scrollTicker 35s linear infinite;
+  padding-left: 20px;
+}
+
+.logoItem {
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 18px;
+  letter-spacing: -0.015em;
+  color: var(--color-text-subtle);
+  opacity: 0.65;
+  transition: opacity var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  cursor: default;
+
+  &:hover { 
+    opacity: 1; 
+    color: var(--color-primary); 
+  }
+}
+
+@keyframes scrollTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

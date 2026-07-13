@@ -1,0 +1,23 @@
+@use '@/styles/tokens' as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+
+  @media (max-width: $bp-lg) { grid-template-columns: 1fr; gap: 32px; }
+}
+.copy h2 { max-width: 380px; }
+.eyebrow {
+  display: inline-block;
+  font-size: 13px; font-weight: 600;
+  color: var(--color-primary);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.body {
+  display: flex; flex-direction: column; gap: 20px;
+  font-size: 17px; line-height: 1.7;
+  p { color: var(--color-text-muted); }
+}

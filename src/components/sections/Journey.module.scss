@@ -1,0 +1,31 @@
+@use '@/styles/tokens' as *;
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  list-style: none;
+  position: relative;
+
+  @media (max-width: $bp-lg) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: $bp-sm) { grid-template-columns: 1fr; }
+}
+.step {
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--dur-med) var(--ease), transform var(--dur-med) var(--ease);
+  &:hover { border-color: var(--color-primary); transform: translateY(-3px); }
+
+  h3 { font-size: 17px; margin-bottom: 8px; }
+  p { font-size: 14px; color: var(--color-text-muted); line-height: 1.55; }
+}
+.num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 600;
+  color: var(--color-primary);
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}

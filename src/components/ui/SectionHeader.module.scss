@@ -1,0 +1,24 @@
+.head {
+  max-width: 720px;
+  margin-bottom: var(--space-16);
+
+  &.center { text-align: center; margin-left: auto; margin-right: auto; }
+  &.left { text-align: left; }
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.title { margin-bottom: 16px; }
+.subtitle {
+  font-size: 17px;
+  color: var(--color-text-muted);
+  max-width: 600px;
+
+  .center & { margin-left: auto; margin-right: auto; }
+}
